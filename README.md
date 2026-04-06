@@ -28,13 +28,13 @@ pnpm validate      # typecheck + lint + format:check in sequence
 
 ### 1. What rendering model did you choose and why?
 
-The page uses a static/SSR split that maps directly to data volatility. Event metadata — team names, date, venue, and the price floor used in the page title and JSON-LD — changes rarely and is rendered at build time via Astro's `prerender = true` flag on the event page. This means a CDN can serve the full HTML document without ever reaching the origin, giving the best possible TTFB for the majority of traffic.
+The page uses an **SSG shell + CSR data hydration** pattern that maps each piece of data to the rendering model that fits its volatility. Event metadata — team names, date, venue, and the price floor used in the page title and JSON-LD — changes rarely and is rendered at build time via Astro's `prerender = true` flag. A CDN can serve that HTML without ever reaching the origin, giving the best possible TTFB.
 
-Live ticket inventory is the one piece of data that changes fast: listings sell out, prices shift, and new seats appear. Serving that from a static snapshot would mislead buyers. Instead, the inventory is served from a dedicated SSR API route (`/api/inventory/[slug]`) with `Cache-Control: s-maxage=60, stale-while-revalidate=300`, which lets the CDN cache aggressively while still serving fresh data within a minute. The browser fetches this endpoint after `DOMContentLoaded` and replaces the static ticket table in place.
+Ticket inventory is intentionally CSR. Listings sell out, prices shift, and new seats appear on the order of seconds during high-demand events — the inventory fetch runs in the browser on every page load so buyers always see current data. The `/api/inventory/[slug]` endpoint is SSR (rendered per request), but the browser is the one calling it; that `DOMContentLoaded` fetch is client-side rendering. Pure SSR — rendering the full page server-side on each request with live inventory — would prevent CDN caching entirely and increase TTFB dramatically without improving data freshness for the user. The `Cache-Control: s-maxage=60, stale-while-revalidate=300` on the API route adds a short CDN layer to absorb traffic bursts; it is intentionally brief so inventory stays fresh.
 
 ### 2. What does a crawler receive when it visits this page?
 
-A crawler — Googlebot, Bingbot, or any other HTTP client — receives a complete, fully-rendered HTML document with no JavaScript required to read any meaningful content. The document includes: the event `<h1>`, a `<time>` element with a valid ISO-8601 `datetime` attribute, an `<address>` block with venue name and city, a full ticket `<table>` pre-populated from the stub inventory data, and the JSON-LD structured data block inside `<head>`. There is a `<noscript>` message inside the ticket section to explain the static pricing disclaimer to non-JS clients. Nothing critical is deferred to client-side JavaScript.
+A crawler — Googlebot, Bingbot, or any other HTTP client — receives a complete, fully-rendered HTML document with no JavaScript required to read any meaningful content. The document includes: the event `<h1>`, a `<time>` element with a valid ISO-8601 `datetime` attribute, an `<address>` block with venue name and city, a full ticket list pre-populated from the stub inventory data, and the JSON-LD structured data block inside `<head>`. There is a `<noscript>` message inside the ticket section for non-JS clients. Nothing critical is deferred to client-side JavaScript.
 
 ### 3. What structured data is included and what signals does it send?
 
@@ -42,15 +42,13 @@ The page embeds a Schema.org `Event` JSON-LD block in `<head>`, targeting Google
 
 ### 4. What tradeoffs did you make?
 
-The most deliberate tradeoff is showing the stub inventory prices in the static HTML rather than a loading skeleton. A skeleton would be slightly more honest about the data being stale, but it would also leave crawlers with an empty table and no pricing signal. Showing the stub prices is the right call for SEO, and the JavaScript fetch replaces them with live data within milliseconds for real users, so the user experience impact is negligible.
+The most deliberate tradeoff is showing stub inventory prices in the static HTML rather than a loading skeleton. A skeleton would be slightly more honest about the data being stale, but it would also leave crawlers with an empty list and no pricing signal. Showing the stub prices is the right call for SEO, and the JavaScript fetch replaces them with live data within milliseconds for real users, so the user experience impact is negligible.
 
 A secondary tradeoff is the `s-maxage=60` CDN cache on the inventory endpoint. Sixty seconds is short enough to feel fresh but long enough to meaningfully reduce origin load under traffic spikes. A more sophisticated implementation might use event-driven cache invalidation (purging the CDN entry whenever inventory changes) rather than a TTL, but that requires infrastructure beyond the scope of this assignment.
 
-Tailwind CSS v4 is included in the stack but the current components use minimal utility classes. In a production implementation Tailwind would replace the global CSS reset and component `<style>` blocks entirely; the setup is in place for that without adding premature complexity.
-
 ### 5. What would you do with more time?
 
-With more time I would add end-to-end tests using Playwright that verify the JSON-LD is present in `<head>`, the ticket table renders without JavaScript, and the inventory fetch updates the table with live data. I would also validate the structured data against Google's Rich Results Test programmatically in CI so a malformed JSON-LD block can never ship.
+With more time I would add end-to-end tests using Playwright that verify the JSON-LD is present in `<head>`, the ticket list renders without JavaScript, and the inventory fetch updates it with live data. I would also validate the structured data against Google's Rich Results Test programmatically in CI so a malformed JSON-LD block can never ship.
 
 On the product side, I would expand the data layer to support multiple events and sport types, add a proper error boundary around the inventory fetch with a user-visible retry, and implement a `loading` state that disables the table during the fetch rather than replacing it abruptly. I would also look at whether the `minPrice` in the static HTML should be sourced from a slower-moving cache layer rather than baked in at build time, so that price floor updates propagate without a full rebuild.
 
@@ -59,10 +57,6 @@ On the product side, I would expand the data layer to support multiple events an
 ## Audit results
 
 ### Lighthouse
-
-Performance **99** · Accessibility **100** · Best Practices **96** · SEO **100**
-
-FCP **0.7 s** · LCP **0.7 s** · TBT **0 ms** · CLS **0** · Speed Index **0.7 s**
 
 ![Lighthouse scores: Performance 99, Accessibility 100, Best Practices 96, SEO 100. FCP 0.7s, LCP 0.7s, TBT 0ms, CLS 0](./lighthouse.png)
 
