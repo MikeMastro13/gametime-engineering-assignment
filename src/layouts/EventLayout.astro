@@ -29,7 +29,8 @@ const { title, description, canonical, ogTitle, ogDescription } = Astro.props;
 	<body class="bg-page text-fg min-h-screen font-sans leading-normal antialiased">
 		<header class="bg-panel border-b border-border sticky top-0 z-50">
 			<div class="max-w-[1400px] mx-auto px-6 h-[52px] flex items-center gap-8">
-				<a href="/" class="shrink-0" aria-label="GameTime home">
+				<a href="/" class="shrink-0">
+					<span class="sr-only">GameTime home</span>
 					<svg
 						width="120"
 						height="22"
