@@ -53,3 +53,29 @@ Tailwind CSS v4 is included in the stack but the current components use minimal 
 With more time I would add end-to-end tests using Playwright that verify the JSON-LD is present in `<head>`, the ticket table renders without JavaScript, and the inventory fetch updates the table with live data. I would also validate the structured data against Google's Rich Results Test programmatically in CI so a malformed JSON-LD block can never ship.
 
 On the product side, I would expand the data layer to support multiple events and sport types, add a proper error boundary around the inventory fetch with a user-visible retry, and implement a `loading` state that disables the table during the fetch rather than replacing it abruptly. I would also look at whether the `minPrice` in the static HTML should be sourced from a slower-moving cache layer rather than baked in at build time, so that price floor updates propagate without a full rebuild.
+
+---
+
+## Audit results
+
+### Lighthouse
+
+Performance **99** · Accessibility **100** · Best Practices **96** · SEO **100**
+
+FCP **0.7 s** · LCP **0.7 s** · TBT **0 ms** · CLS **0** · Speed Index **0.7 s**
+
+![Lighthouse scores: Performance 99, Accessibility 100, Best Practices 96, SEO 100. FCP 0.7s, LCP 0.7s, TBT 0ms, CLS 0](./lighthouse.png)
+
+### axe DevTools — WCAG 2.1 AA
+
+Scanned with axe-core 4.10.3 against WCAG 2.1 AA and Best Practices rules. **0 automatic issues** found (0 critical, 0 serious, 0 moderate, 0 minor).
+
+![axe DevTools showing 0 total issues against WCAG 2.1 AA](./axe-dev-tools.png)
+
+### W3C Nu HTML Checker (vnu 26.4.1)
+
+Both the index route and the event slug route pass with **no errors or warnings**.
+
+![W3C Nu HTML Checker: Document checking completed. No errors or warnings to show.](./w3-nu-html-checker-01.png)
+
+![W3C Nu HTML Checker: Document checking completed. No errors or warnings to show.](./w3-nu-html-checker-02.png)
