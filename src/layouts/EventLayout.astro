@@ -26,10 +26,10 @@ const { title, description, canonical, ogTitle, ogDescription } = Astro.props;
 		<meta property="og:url" content={canonical} />
 		<slot name="head" />
 	</head>
-	<body>
-		<header class="site-header">
-			<div class="header-inner">
-				<a href="/" class="logo" aria-label="GameTime home">
+	<body class="bg-page text-[#f0f0f0] min-h-screen font-sans leading-normal antialiased">
+		<header class="bg-panel border-b border-border sticky top-0 z-50">
+			<div class="max-w-[1400px] mx-auto px-6 h-[52px] flex items-center gap-8">
+				<a href="/" class="shrink-0" aria-label="GameTime home">
 					<svg
 						width="120"
 						height="22"
@@ -49,16 +49,56 @@ const { title, description, canonical, ogTitle, ogDescription } = Astro.props;
 					</svg>
 				</a>
 				<nav aria-label="Site navigation">
-					<ul>
-						<li><a href="#">Sports</a></li>
-						<li><a href="#">Music</a></li>
-						<li><a href="#">Comedy</a></li>
-						<li><a href="#">Theater</a></li>
-						<li><a href="#">Cities</a></li>
-						<li><a href="#">Venues</a></li>
+					<ul class="flex list-none gap-1">
+						<li>
+							<a
+								href="#"
+								class="text-[#999] text-[0.85rem] font-medium px-[0.65rem] py-[0.35rem] rounded hover:text-white hover:bg-[#1e1e1e] transition-colors duration-150"
+								>Sports</a
+							>
+						</li>
+						<li>
+							<a
+								href="#"
+								class="text-[#999] text-[0.85rem] font-medium px-[0.65rem] py-[0.35rem] rounded hover:text-white hover:bg-[#1e1e1e] transition-colors duration-150"
+								>Music</a
+							>
+						</li>
+						<li>
+							<a
+								href="#"
+								class="text-[#999] text-[0.85rem] font-medium px-[0.65rem] py-[0.35rem] rounded hover:text-white hover:bg-[#1e1e1e] transition-colors duration-150"
+								>Comedy</a
+							>
+						</li>
+						<li>
+							<a
+								href="#"
+								class="text-[#999] text-[0.85rem] font-medium px-[0.65rem] py-[0.35rem] rounded hover:text-white hover:bg-[#1e1e1e] transition-colors duration-150"
+								>Theater</a
+							>
+						</li>
+						<li>
+							<a
+								href="#"
+								class="text-[#999] text-[0.85rem] font-medium px-[0.65rem] py-[0.35rem] rounded hover:text-white hover:bg-[#1e1e1e] transition-colors duration-150"
+								>Cities</a
+							>
+						</li>
+						<li>
+							<a
+								href="#"
+								class="text-[#999] text-[0.85rem] font-medium px-[0.65rem] py-[0.35rem] rounded hover:text-white hover:bg-[#1e1e1e] transition-colors duration-150"
+								>Venues</a
+							>
+						</li>
 					</ul>
 				</nav>
-				<a href="#" class="login-btn">Log In</a>
+				<a
+					href="#"
+					class="ml-auto text-[#eee] text-[0.85rem] font-semibold border border-[#444] px-4 py-[0.35rem] rounded-md hover:border-[#777] hover:text-white transition-colors duration-150 whitespace-nowrap"
+					>Log In</a
+				>
 			</div>
 		</header>
 		<main>

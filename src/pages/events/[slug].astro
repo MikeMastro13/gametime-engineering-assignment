@@ -41,15 +41,24 @@ const canonical = `https://gametime.co/events/${event.slug}`;
 	ogDescription={description}
 >
 	<StructuredData event={event} inventory={inventory} slot="head" />
-	<article class="event-page">
-		<div class="left-panel">
+	<article class="flex flex-col md:flex-row md:h-[calc(100vh-52px)] md:overflow-hidden">
+		<div
+			class="w-full md:w-[360px] md:shrink-0 bg-panel border-b md:border-b-0 md:border-r border-border flex flex-col overflow-hidden"
+		>
 			<EventHero event={event} />
 			<TicketSection slug={event.slug} minPrice={event.minPrice} inventory={inventory} />
 		</div>
-		<div class="right-panel" aria-hidden="true">
-			<div class="venue-map">
-				<div class="court-container">
-					<svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" class="court-svg">
+		<div
+			class="flex-1 h-[260px] md:h-auto bg-page flex items-center justify-center overflow-hidden"
+			aria-hidden="true"
+		>
+			<div class="w-full h-full flex flex-col items-center justify-center gap-4">
+				<div class="w-[min(68%,500px)]">
+					<svg
+						viewBox="0 0 400 360"
+						xmlns="http://www.w3.org/2000/svg"
+						class="w-full h-auto block"
+					>
 						<ellipse
 							cx="200"
 							cy="180"
@@ -170,9 +179,11 @@ const canonical = `https://gametime.co/events/${event.slug}`;
 						>
 					</svg>
 				</div>
-				<div class="venue-info-overlay">
-					<span class="venue-name">{event.venue.name}</span>
-					<span class="venue-city">{event.venue.city}, {event.venue.state}</span>
+				<div class="flex flex-col items-center gap-[0.2rem]">
+					<span class="text-[0.9rem] font-semibold text-[#777]">{event.venue.name}</span>
+					<span class="text-[0.75rem] text-[#555]"
+						>{event.venue.city}, {event.venue.state}</span
+					>
 				</div>
 			</div>
 		</div>

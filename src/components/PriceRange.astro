@@ -7,6 +7,8 @@ type Props = {
 const { minPrice, maxPrice } = Astro.props;
 ---
 
-<p class="price-range">
-	From <strong>${minPrice}</strong><span class="range-max"> – ${maxPrice}</span>
+<p class="text-[0.8rem] text-[#666]">
+	From <strong class="text-brand font-bold">${minPrice}</strong><span class="text-[#555]">
+		– ${maxPrice}</span
+	>
 </p>
