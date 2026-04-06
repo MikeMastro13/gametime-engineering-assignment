@@ -28,7 +28,7 @@ pnpm validate      # typecheck + lint + format:check in sequence
 
 ## 1. What rendering model did you choose and why?
 
-The page uses an SSG shell + CSR data hydration pattern. Event metadata (team names, date, venue) changes rarely, so it is rendered at build time via Astro's `prerender = true` flag. A CDN can serve that HTML without touching the origin, giving the best possible TTFB. Pricing is excluded from the static build and from JSON-LD since it shifts frequently enough to warrant CSR.
+The page uses an SSG shell + CSR data hydration pattern. Event metadata (team names, date, venue) changes rarely, so it is rendered at build time via Astro's `prerender = true` flag. A CDN can serve that HTML without touching the origin, giving the best possible TTFB. Live inventory pricing is excluded from JSON-LD since it shifts frequently and would go stale between builds.
 
 Ticket inventory is intentionally CSR. Listings sell out and prices shift on the order of seconds, so the inventory fetch runs in the browser on every page load. Pure SSR would prevent CDN caching entirely and increase TTFB without improving freshness.
 
@@ -38,7 +38,7 @@ A complete, fully rendered HTML document with no JavaScript required to read mea
 
 ## 3. What structured data is included and what signals does it send?
 
-The page embeds a Schema.org `Event` JSON-LD block in `head`, targeting Google's ticket rich result. Key fields include `startDate` and `endDate` with local US timezone offsets (not UTC), `eventStatus: EventScheduled`, `eventAttendanceMode: OfflineEventAttendanceMode`, a `Place` with a full `PostalAddress`, and an `AggregateOffer` with `priceCurrency`, `availability: InStock`, and an absolute canonical `url`. Price fields are intentionally omitted — they are baked at build time from stub inventory and would go stale as tickets sell and prices shift.
+The page embeds a Schema.org `Event` JSON-LD block in `head`, targeting Google's ticket rich result. Key fields include `startDate` and `endDate` with local US timezone offsets (not UTC), `eventStatus: EventScheduled`, `eventAttendanceMode: OfflineEventAttendanceMode`, a `Place` with a full `PostalAddress`, and an `AggregateOffer` with `priceCurrency`, `availability: InStock`, and an absolute canonical `url`. Price fields are intentionally omitted, they are baked at build time from stub inventory and would go stale as tickets sell and prices shift.
 
 ## 4. What tradeoffs did you make?
 
@@ -50,7 +50,7 @@ Add Playwright tests verifying that JSON-LD is present in `head`, the ticket lis
 
 Accessibility testing would also be covered via Playwright using axe-core, catching missing ARIA labels, contrast issues, and keyboard navigation gaps before they ship.
 
-On the product side: support multiple events and sport types, add an error boundary around the inventory fetch with a visible retry, and implement a loading state that disables the table during the fetch rather than replacing it abruptly.
+On the product side: support multiple events and sport types, add an error boundary around the inventory fetch with a visible retry, and implement a loading state that disables the list during the fetch rather than replacing it abruptly.
 
 ---
 
