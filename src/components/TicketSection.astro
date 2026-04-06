@@ -13,30 +13,6 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 ---
 
 <section aria-label="Tickets" class="flex flex-col flex-1 overflow-hidden min-h-0">
-	<table class="sr-only">
-		<caption>Available Tickets</caption>
-		<thead>
-			<tr>
-				<th scope="col">Section</th>
-				<th scope="col">Row</th>
-				<th scope="col">Qty</th>
-				<th scope="col">Price</th>
-			</tr>
-		</thead>
-		<tbody>
-			{
-				inventory.map((ticket) => (
-					<tr>
-						<td>{ticket.section}</td>
-						<td>{ticket.row}</td>
-						<td>{ticket.quantity}</td>
-						<td>${ticket.price}</td>
-					</tr>
-				))
-			}
-		</tbody>
-	</table>
-
 	<header class="px-5 py-[0.9rem] border-b border-border bg-panel shrink-0">
 		<h2 class="text-[0.7rem] font-bold text-[#888] uppercase tracking-[0.1em] mb-1">
 			Available Tickets
