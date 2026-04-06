@@ -14,7 +14,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 
 <section aria-label="Tickets" class="flex flex-col flex-1 overflow-hidden min-h-0">
 	<header class="px-5 py-[0.9rem] border-b border-border bg-panel shrink-0">
-		<h2 class="text-[0.7rem] font-bold text-[#888] uppercase tracking-[0.1em] mb-1">
+		<h2 class="text-[0.7rem] font-bold text-fg-muted uppercase tracking-[0.1em] mb-1">
 			Available Tickets
 		</h2>
 		<PriceRange minPrice={minPrice} maxPrice={maxPrice} />
@@ -85,14 +85,14 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 								/>
 							</svg>
 							<span
-								class={`text-[0.6rem] font-extrabold tracking-[0.03em] text-center leading-none ${ticket.listingType === 'obstructed' ? 'text-[#3d3d7a]' : 'text-[#3d7a3d]'}`}
+								class={`text-[0.6rem] font-extrabold tracking-[0.03em] text-center leading-none ${ticket.listingType === 'obstructed' ? 'text-zone-obstructed' : 'text-zone-standard'}`}
 							>
 								{ticket.section}
 							</span>
 						</div>
 						<div class="flex-1 min-w-0">
 							<div class="flex items-center gap-[0.45rem] mb-1">
-								<span class="text-[0.9rem] font-semibold text-[#eee] whitespace-nowrap overflow-hidden text-ellipsis">
+								<span class="text-[0.9rem] font-semibold text-fg whitespace-nowrap overflow-hidden text-ellipsis">
 									{ticket.section}
 								</span>
 								{ticket.listingType === 'deal' && (
@@ -101,12 +101,12 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 									</span>
 								)}
 								{ticket.listingType === 'obstructed' && (
-									<span class="text-[0.58rem] font-bold bg-[#ff770018] text-[#ff8833] border border-[#ff773333] px-[0.4rem] py-[0.12rem] rounded-[3px] tracking-[0.04em] shrink-0 uppercase">
+									<span class="text-[0.58rem] font-bold bg-[#ff770018] text-fg-warning border border-[#ff773333] px-[0.4rem] py-[0.12rem] rounded-[3px] tracking-[0.04em] shrink-0 uppercase">
 										RESTRICTED VIEW
 									</span>
 								)}
 							</div>
-							<p class="text-[0.76rem] text-[#888]">
+							<p class="text-[0.76rem] text-fg-muted">
 								Row {ticket.row} · {ticket.quantity}{' '}
 								{ticket.quantity === 1 ? 'ticket' : 'tickets'}
 							</p>
@@ -117,7 +117,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 							>
 								${ticket.price}
 							</span>
-							<span class="text-[0.65rem] text-[#888] leading-[1.2]">/ ea</span>
+							<span class="text-[0.65rem] text-fg-muted leading-[1.2]">/ ea</span>
 						</div>
 					</li>
 				))
@@ -126,7 +126,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 	</div>
 
 	<noscript>
-		<p class="text-[0.78rem] text-[#888] px-5 py-3">
+		<p class="text-[0.78rem] text-fg-muted px-5 py-3">
 			Ticket prices shown above are updated regularly. Enable JavaScript for real-time
 			availability.
 		</p>
@@ -142,21 +142,21 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 				const thumbBg = isObstructed
 					? 'bg-[#1e1e2e] border-[#2d2d47]'
 					: 'bg-[#1c2e1c] border-[#2d472d]';
-				const zoneColor = isObstructed ? 'text-[#3d3d7a]' : 'text-[#3d7a3d]';
-				const priceColor = isDeal ? 'text-[#00d46a]' : 'text-white';
+				const zoneColor = isObstructed ? 'text-zone-obstructed' : 'text-zone-standard';
+				const priceColor = isDeal ? 'text-brand' : 'text-white';
 				const badge = isDeal
-					? '<span class="text-[0.6rem] font-extrabold bg-[#00d46a22] text-[#00d46a] border border-[#00d46a45] px-[0.4rem] py-[0.12rem] rounded-[3px] tracking-[0.06em] shrink-0 uppercase">DEAL</span>'
+					? '<span class="text-[0.6rem] font-extrabold bg-[#00d46a22] text-brand border border-[#00d46a45] px-[0.4rem] py-[0.12rem] rounded-[3px] tracking-[0.06em] shrink-0 uppercase">DEAL</span>'
 					: isObstructed
-						? '<span class="text-[0.58rem] font-bold bg-[#ff770018] text-[#ff8833] border border-[#ff773333] px-[0.4rem] py-[0.12rem] rounded-[3px] tracking-[0.04em] shrink-0 uppercase">RESTRICTED VIEW</span>'
+						? '<span class="text-[0.58rem] font-bold bg-[#ff770018] text-fg-warning border border-[#ff773333] px-[0.4rem] py-[0.12rem] rounded-[3px] tracking-[0.04em] shrink-0 uppercase">RESTRICTED VIEW</span>'
 						: '';
 				const court = `<svg viewBox="0 0 40 30" width="40" height="30"><rect width="40" height="30" rx="3" fill="#1c2e1c"/><rect x="2" y="2" width="36" height="26" rx="2" fill="none" stroke="#2d4a2d" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="28" stroke="#2d4a2d" stroke-width=".8"/><circle cx="20" cy="15" r="5" fill="none" stroke="#2d4a2d" stroke-width=".8"/><rect x="2" y="9" width="8" height="12" fill="none" stroke="#2d4a2d" stroke-width=".8"/><rect x="30" y="9" width="8" height="12" fill="none" stroke="#2d4a2d" stroke-width=".8"/></svg>`;
 				return `<li class="flex items-center gap-[0.85rem] px-5 py-[0.8rem] border-b border-[#1e1e1e] cursor-pointer transition-colors bg-[#151515] hover:bg-[#1d1d1d] last:border-b-0">
           <div class="w-[62px] h-[46px] rounded-md shrink-0 flex flex-col items-center justify-center gap-[3px] overflow-hidden border ${thumbBg}" aria-hidden="true">${court}<span class="text-[0.6rem] font-extrabold tracking-[0.03em] text-center leading-none ${zoneColor}">${t.section}</span></div>
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-[0.45rem] mb-1"><span class="text-[0.9rem] font-semibold text-[#eee] whitespace-nowrap overflow-hidden text-ellipsis">${t.section}</span>${badge}</div>
-            <p class="text-[0.76rem] text-[#888]">Row ${t.row} · ${t.quantity} ${t.quantity === 1 ? 'ticket' : 'tickets'}</p>
+            <div class="flex items-center gap-[0.45rem] mb-1"><span class="text-[0.9rem] font-semibold text-fg whitespace-nowrap overflow-hidden text-ellipsis">${t.section}</span>${badge}</div>
+            <p class="text-[0.76rem] text-fg-muted">Row ${t.row} · ${t.quantity} ${t.quantity === 1 ? 'ticket' : 'tickets'}</p>
           </div>
-          <div class="shrink-0 text-right flex flex-col items-end"><span class="text-[1.05rem] font-bold leading-[1.1] ${priceColor}">$${t.price}</span><span class="text-[0.65rem] text-[#888] leading-[1.2]">/ ea</span></div>
+          <div class="shrink-0 text-right flex flex-col items-end"><span class="text-[1.05rem] font-bold leading-[1.1] ${priceColor}">$${t.price}</span><span class="text-[0.65rem] text-fg-muted leading-[1.2]">/ ea</span></div>
         </li>`;
 			})
 			.join('')}</ul>`;

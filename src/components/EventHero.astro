@@ -36,7 +36,7 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 	</h1>
 	<time
 		datetime={event.startDate}
-		class="flex items-center gap-[0.45rem] text-[0.8rem] text-[#bbb] mb-[0.3rem]"
+		class="flex items-center gap-[0.45rem] text-[0.8rem] text-fg-subtle mb-[0.3rem]"
 	>
 		<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 			<rect x="1" y="2" width="14" height="13" rx="2" stroke="#888" stroke-width="1.5"></rect>
@@ -45,7 +45,9 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 		</svg>
 		{humanDate} · {humanTime}
 	</time>
-	<address class="not-italic text-[0.8rem] text-[#888] flex items-center gap-[0.4rem] flex-wrap">
+	<address
+		class="not-italic text-[0.8rem] text-fg-muted flex items-center gap-[0.4rem] flex-wrap"
+	>
 		<svg width="11" height="13" viewBox="0 0 12 16" fill="none" aria-hidden="true">
 			<path
 				d="M6 1C3.24 1 1 3.24 1 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5Z"

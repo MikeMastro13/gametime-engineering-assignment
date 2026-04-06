@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
+	/* Surface colors */
 	--color-brand: #00d46a;
 	--color-page: #0d0d0d;
 	--color-panel: #111111;
@@ -8,4 +9,13 @@
 	--color-card-hover: #1d1d1d;
 	--color-border: #2a2a2a;
 	--color-border-subtle: #1e1e1e;
+
+	/* Foreground (text) scale */
+	--color-fg: #eeeeee; /* primary content */
+	--color-fg-subtle: #bbbbbb; /* secondary info (dates, captions) */
+	--color-fg-nav: #999999; /* navigation links */
+	--color-fg-muted: #888888; /* labels, metadata — WCAG AA floor on all app backgrounds */
+	--color-fg-warning: #ff8833; /* restricted-view badge */
+	--color-zone-standard: #3d7a3d; /* ticket zone icon — standard/deal (aria-hidden) */
+	--color-zone-obstructed: #3d3d7a; /* ticket zone icon — obstructed view (aria-hidden) */
 }
