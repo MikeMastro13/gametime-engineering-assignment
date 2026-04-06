@@ -1,10 +1,10 @@
 ---
 active: true
 iteration: 1
-session_id:
-max_iterations: 3
-completion_promise: 'DONE'
-started_at: '2026-04-06T18:19:35Z'
+session_id: 
+max_iterations: 2
+completion_promise: "DONE"
+started_at: "2026-04-06T18:51:15Z"
 ---
 
-Please commit the first round of changes here and then start on the tasks in ./.claude/TASKS.md using ./.claude/CLAUDE.md as a jumping off point.
+It should be a little more styled than that. Please refer to the example of a GameTime event page in ./.claude/example.png

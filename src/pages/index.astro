@@ -33,6 +33,241 @@ const canonical = `https://gametime.co/events/${event.slug}`;
 	ogDescription={description}
 >
 	<StructuredData event={event} inventory={inventory} slot="head" />
-	<EventHero event={event} />
-	<TicketSection slug={event.slug} minPrice={event.minPrice} inventory={inventory} />
+	<article class="event-page">
+		<div class="left-panel">
+			<EventHero event={event} />
+			<TicketSection slug={event.slug} minPrice={event.minPrice} inventory={inventory} />
+		</div>
+		<div class="right-panel" aria-hidden="true">
+			<div class="venue-map">
+				<div class="court-container">
+					<!-- Basketball court SVG -->
+					<svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" class="court-svg">
+						<!-- Arena seating (outer ellipse) -->
+						<ellipse
+							cx="200"
+							cy="180"
+							rx="195"
+							ry="170"
+							fill="#1a2a1a"
+							stroke="#2a3a2a"
+							stroke-width="1.5"></ellipse>
+						<!-- Upper bowl -->
+						<ellipse
+							cx="200"
+							cy="180"
+							rx="170"
+							ry="148"
+							fill="#162416"
+							stroke="#243424"
+							stroke-width="1"></ellipse>
+						<!-- Lower bowl -->
+						<ellipse
+							cx="200"
+							cy="180"
+							rx="140"
+							ry="120"
+							fill="#0f1f0f"
+							stroke="#1e2e1e"
+							stroke-width="1"></ellipse>
+						<!-- Court surface -->
+						<rect x="60" y="95" width="280" height="170" rx="4" fill="#c8923a"></rect>
+						<!-- Court lines -->
+						<rect
+							x="60"
+							y="95"
+							width="280"
+							height="170"
+							rx="4"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="2"></rect>
+						<!-- Center line -->
+						<line x1="200" y1="95" x2="200" y2="265" stroke="#b07830" stroke-width="1.5"
+						></line>
+						<!-- Center circle -->
+						<circle
+							cx="200"
+							cy="180"
+							r="28"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"></circle>
+						<!-- Center dot -->
+						<circle cx="200" cy="180" r="3" fill="#b07830"></circle>
+						<!-- Left key -->
+						<rect
+							x="60"
+							y="147"
+							width="52"
+							height="66"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"></rect>
+						<!-- Left free throw circle -->
+						<path d="M 112 180 A 28 28 0 0 1 112 180" fill="none"></path>
+						<circle
+							cx="112"
+							cy="180"
+							r="22"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"
+							stroke-dasharray="4 4"></circle>
+						<!-- Right key -->
+						<rect
+							x="288"
+							y="147"
+							width="52"
+							height="66"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"></rect>
+						<!-- Right free throw circle -->
+						<circle
+							cx="288"
+							cy="180"
+							r="22"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"
+							stroke-dasharray="4 4"></circle>
+						<!-- Left 3-point arc -->
+						<path
+							d="M 60 128 A 68 68 0 0 1 60 232"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"></path>
+						<!-- Right 3-point arc -->
+						<path
+							d="M 340 128 A 68 68 0 0 0 340 232"
+							fill="none"
+							stroke="#b07830"
+							stroke-width="1.5"></path>
+						<!-- Section labels -->
+						<text
+							x="200"
+							y="50"
+							text-anchor="middle"
+							fill="#3a5a3a"
+							font-size="10"
+							font-family="system-ui">300s</text
+						>
+						<text
+							x="200"
+							y="310"
+							text-anchor="middle"
+							fill="#3a5a3a"
+							font-size="10"
+							font-family="system-ui">300s</text
+						>
+						<text
+							x="20"
+							y="185"
+							text-anchor="middle"
+							fill="#3a5a3a"
+							font-size="10"
+							font-family="system-ui">100s</text
+						>
+						<text
+							x="380"
+							y="185"
+							text-anchor="middle"
+							fill="#3a5a3a"
+							font-size="10"
+							font-family="system-ui">100s</text
+						>
+					</svg>
+				</div>
+				<div class="venue-info-overlay">
+					<span class="venue-name">{event.venue.name}</span>
+					<span class="venue-city">{event.venue.city}, {event.venue.state}</span>
+				</div>
+			</div>
+		</div>
+	</article>
 </EventLayout>
+
+<style>
+	.event-page {
+		display: flex;
+		height: calc(100vh - 52px);
+		overflow: hidden;
+	}
+
+	.left-panel {
+		width: 360px;
+		flex-shrink: 0;
+		background: #111;
+		border-right: 1px solid #222;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.right-panel {
+		flex: 1;
+		background: #0d0d0d;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.venue-map {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		gap: 1rem;
+	}
+
+	.court-container {
+		width: min(70%, 520px);
+	}
+
+	.court-svg {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.venue-info-overlay {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.2rem;
+	}
+
+	.venue-name {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: #888;
+	}
+
+	.venue-city {
+		font-size: 0.75rem;
+		color: #555;
+	}
+
+	@media (max-width: 768px) {
+		.event-page {
+			flex-direction: column;
+			height: auto;
+			overflow: auto;
+		}
+
+		.left-panel {
+			width: 100%;
+			height: auto;
+			max-height: none;
+		}
+
+		.right-panel {
+			height: 280px;
+		}
+	}
+</style>

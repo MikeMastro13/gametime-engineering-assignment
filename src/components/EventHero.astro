@@ -23,11 +23,47 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 });
 ---
 
-<article>
+<div class="event-hero">
 	<h1>{event.awayTeam} vs. {event.homeTeam} Tickets</h1>
 	<time datetime={event.startDate}>{humanDate} · {humanTime}</time>
 	<address>
 		<span>{event.venue.name}</span>
-		<span>{event.venue.city}, {event.venue.state}</span>
+		<span class="venue-loc">{event.venue.city}, {event.venue.state}</span>
 	</address>
-</article>
+</div>
+
+<style>
+	.event-hero {
+		padding: 1.25rem 1.25rem 1rem;
+		border-bottom: 1px solid #222;
+	}
+
+	h1 {
+		font-size: 1.05rem;
+		font-weight: 700;
+		color: #fff;
+		line-height: 1.3;
+		margin-bottom: 0.35rem;
+	}
+
+	time {
+		display: block;
+		font-size: 0.78rem;
+		color: #aaa;
+		margin-bottom: 0.2rem;
+	}
+
+	address {
+		font-style: normal;
+		font-size: 0.78rem;
+		color: #aaa;
+		display: flex;
+		gap: 0.4rem;
+		flex-wrap: wrap;
+	}
+
+	.venue-loc::before {
+		content: '·';
+		margin-right: 0.4rem;
+	}
+</style>

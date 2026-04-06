@@ -13,34 +13,71 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 ---
 
 <section aria-label="Tickets">
-	<h2>Available Tickets</h2>
-	<PriceRange minPrice={minPrice} maxPrice={maxPrice} />
-	<div id="ticket-grid">
-		<table>
-			<thead>
-				<tr>
-					<th scope="col">Section</th>
-					<th scope="col">Row</th>
-					<th scope="col">Qty</th>
-					<th scope="col">Price</th>
-				</tr>
-			</thead>
-			<tbody>
-				{
-					inventory.map((ticket) => (
-						<tr>
-							<td>{ticket.section}</td>
-							<td>{ticket.row}</td>
-							<td>{ticket.quantity}</td>
-							<td>${ticket.price}</td>
-						</tr>
-					))
-				}
-			</tbody>
-		</table>
+	<!-- SEO table: visible to crawlers, hidden visually -->
+	<table class="sr-only">
+		<caption>Available Tickets</caption>
+		<thead>
+			<tr>
+				<th scope="col">Section</th>
+				<th scope="col">Row</th>
+				<th scope="col">Qty</th>
+				<th scope="col">Price</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				inventory.map((ticket) => (
+					<tr>
+						<td>{ticket.section}</td>
+						<td>{ticket.row}</td>
+						<td>{ticket.quantity}</td>
+						<td>${ticket.price}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+
+	<div class="tickets-header">
+		<h2>Top Deals on Gametime</h2>
+		<PriceRange minPrice={minPrice} maxPrice={maxPrice} />
 	</div>
+
+	<div id="ticket-grid">
+		<ul class="ticket-list">
+			{
+				inventory.map((ticket) => (
+					<li class={`ticket-card ${ticket.listingType}`}>
+						<div class="ticket-thumb" aria-hidden="true">
+							<span class="thumb-label">{ticket.section}</span>
+						</div>
+						<div class="ticket-info">
+							<div class="ticket-section-row">
+								<span class="ticket-section">{ticket.section}</span>
+								{ticket.listingType === 'deal' && (
+									<span class="badge-deal">DEAL</span>
+								)}
+								{ticket.listingType === 'obstructed' && (
+									<span class="badge-obstructed">OBSTRUCTED</span>
+								)}
+							</div>
+							<div class="ticket-meta">
+								Row {ticket.row} · {ticket.quantity}{' '}
+								{ticket.quantity === 1 ? 'ticket' : 'tickets'}
+							</div>
+						</div>
+						<div class="ticket-price">
+							${ticket.price}
+							<span class="per-ticket">ea</span>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
 	<noscript>
-		<p>
+		<p class="noscript-notice">
 			Ticket prices shown above are updated regularly. Enable JavaScript for real-time
 			availability.
 		</p>
@@ -48,19 +85,25 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 </section>
 
 <script define:vars={{ slug }}>
-	function buildTable(tickets) {
-		const rows = tickets
-			.map(
-				(t) =>
-					`<tr><td>${t.section}</td><td>${t.row}</td><td>${t.quantity}</td><td>$${t.price}</td></tr>`
-			)
-			.join('');
-		return `<table><thead><tr>
-      <th scope="col">Section</th>
-      <th scope="col">Row</th>
-      <th scope="col">Qty</th>
-      <th scope="col">Price</th>
-    </tr></thead><tbody>${rows}</tbody></table>`;
+	function buildCards(tickets) {
+		return `<ul class="ticket-list">${tickets
+			.map((t) => {
+				const badge =
+					t.listingType === 'deal'
+						? '<span class="badge-deal">DEAL</span>'
+						: t.listingType === 'obstructed'
+							? '<span class="badge-obstructed">OBSTRUCTED</span>'
+							: '';
+				return `<li class="ticket-card ${t.listingType}">
+          <div class="ticket-thumb" aria-hidden="true"><span class="thumb-label">${t.section}</span></div>
+          <div class="ticket-info">
+            <div class="ticket-section-row"><span class="ticket-section">${t.section}</span>${badge}</div>
+            <div class="ticket-meta">Row ${t.row} · ${t.quantity} ${t.quantity === 1 ? 'ticket' : 'tickets'}</div>
+          </div>
+          <div class="ticket-price">$${t.price}<span class="per-ticket">ea</span></div>
+        </li>`;
+			})
+			.join('')}</ul>`;
 	}
 
 	document.addEventListener('DOMContentLoaded', () => {
@@ -69,10 +112,155 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 			.then((tickets) => {
 				if (!Array.isArray(tickets)) return;
 				const grid = document.getElementById('ticket-grid');
-				if (grid) grid.innerHTML = buildTable(tickets);
+				if (grid) grid.innerHTML = buildCards(tickets);
 			})
 			.catch(() => {
-				// leave static table in place on error
+				// leave static cards in place on error
 			});
 	});
 </script>
+
+<style>
+	section {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		overflow: hidden;
+	}
+
+	.tickets-header {
+		padding: 0.85rem 1.25rem 0.6rem;
+		border-bottom: 1px solid #222;
+	}
+
+	h2 {
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: #aaa;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		margin-bottom: 0.2rem;
+	}
+
+	#ticket-grid {
+		overflow-y: auto;
+		flex: 1;
+	}
+
+	.ticket-list {
+		list-style: none;
+	}
+
+	.ticket-card {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 1.25rem;
+		border-bottom: 1px solid #1a1a1a;
+		cursor: pointer;
+		transition: background 0.1s;
+	}
+
+	.ticket-card:hover {
+		background: #161616;
+	}
+
+	.ticket-thumb {
+		width: 64px;
+		height: 48px;
+		border-radius: 4px;
+		background: #1e2a1e;
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.ticket-card.deal .ticket-thumb {
+		background: #1a2a1a;
+	}
+
+	.ticket-card.obstructed .ticket-thumb {
+		background: #1e1e28;
+	}
+
+	.thumb-label {
+		font-size: 0.65rem;
+		font-weight: 700;
+		color: #555;
+		text-align: center;
+		padding: 0 4px;
+	}
+
+	.ticket-info {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.ticket-section-row {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-bottom: 0.15rem;
+	}
+
+	.ticket-section {
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: #f0f0f0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.badge-deal {
+		font-size: 0.62rem;
+		font-weight: 700;
+		background: #00d46a22;
+		color: #00d46a;
+		border: 1px solid #00d46a44;
+		padding: 0.1rem 0.35rem;
+		border-radius: 3px;
+		letter-spacing: 0.04em;
+		flex-shrink: 0;
+	}
+
+	.badge-obstructed {
+		font-size: 0.62rem;
+		font-weight: 700;
+		background: #ff880022;
+		color: #ff8800;
+		border: 1px solid #ff880044;
+		padding: 0.1rem 0.35rem;
+		border-radius: 3px;
+		letter-spacing: 0.04em;
+		flex-shrink: 0;
+	}
+
+	.ticket-meta {
+		font-size: 0.75rem;
+		color: #777;
+	}
+
+	.ticket-price {
+		font-size: 1rem;
+		font-weight: 700;
+		color: #fff;
+		flex-shrink: 0;
+		text-align: right;
+	}
+
+	.per-ticket {
+		font-size: 0.65rem;
+		font-weight: 400;
+		color: #666;
+		margin-left: 1px;
+	}
+
+	.noscript-notice {
+		font-size: 0.78rem;
+		color: #666;
+		padding: 0.75rem 1.25rem;
+	}
+</style>
