@@ -38,7 +38,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 	</table>
 
 	<header class="px-5 py-[0.9rem] border-b border-border bg-panel shrink-0">
-		<h2 class="text-[0.7rem] font-bold text-[#666] uppercase tracking-[0.1em] mb-1">
+		<h2 class="text-[0.7rem] font-bold text-[#888] uppercase tracking-[0.1em] mb-1">
 			Available Tickets
 		</h2>
 		<PriceRange minPrice={minPrice} maxPrice={maxPrice} />
@@ -130,7 +130,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 									</span>
 								)}
 							</div>
-							<p class="text-[0.76rem] text-[#666]">
+							<p class="text-[0.76rem] text-[#888]">
 								Row {ticket.row} · {ticket.quantity}{' '}
 								{ticket.quantity === 1 ? 'ticket' : 'tickets'}
 							</p>
@@ -141,7 +141,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 							>
 								${ticket.price}
 							</span>
-							<span class="text-[0.65rem] text-[#555] leading-[1.2]">/ ea</span>
+							<span class="text-[0.65rem] text-[#888] leading-[1.2]">/ ea</span>
 						</div>
 					</li>
 				))
@@ -150,7 +150,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 	</div>
 
 	<noscript>
-		<p class="text-[0.78rem] text-[#555] px-5 py-3">
+		<p class="text-[0.78rem] text-[#888] px-5 py-3">
 			Ticket prices shown above are updated regularly. Enable JavaScript for real-time
 			availability.
 		</p>
@@ -178,9 +178,9 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
           <div class="w-[62px] h-[46px] rounded-md shrink-0 flex flex-col items-center justify-center gap-[3px] overflow-hidden border ${thumbBg}" aria-hidden="true">${court}<span class="text-[0.6rem] font-extrabold tracking-[0.03em] text-center leading-none ${zoneColor}">${t.section}</span></div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-[0.45rem] mb-1"><span class="text-[0.9rem] font-semibold text-[#eee] whitespace-nowrap overflow-hidden text-ellipsis">${t.section}</span>${badge}</div>
-            <p class="text-[0.76rem] text-[#666]">Row ${t.row} · ${t.quantity} ${t.quantity === 1 ? 'ticket' : 'tickets'}</p>
+            <p class="text-[0.76rem] text-[#888]">Row ${t.row} · ${t.quantity} ${t.quantity === 1 ? 'ticket' : 'tickets'}</p>
           </div>
-          <div class="shrink-0 text-right flex flex-col items-end"><span class="text-[1.05rem] font-bold leading-[1.1] ${priceColor}">$${t.price}</span><span class="text-[0.65rem] text-[#555] leading-[1.2]">/ ea</span></div>
+          <div class="shrink-0 text-right flex flex-col items-end"><span class="text-[1.05rem] font-bold leading-[1.1] ${priceColor}">$${t.price}</span><span class="text-[0.65rem] text-[#888] leading-[1.2]">/ ea</span></div>
         </li>`;
 			})
 			.join('')}</ul>`;
