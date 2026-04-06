@@ -6,36 +6,36 @@ All shared types live in `src/types/event.ts`. Import from there — never redef
 
 ```typescript
 type Venue = {
-  name: string;
-  address: string;
-  city: string;
-  state: string;
-  zip: string;
-}
+	name: string;
+	address: string;
+	city: string;
+	state: string;
+	zip: string;
+};
 
 type Event = {
-  slug: string;
-  name: string;
-  homeTeam: string;
-  awayTeam: string;
-  sport: string;
-  league: string;
-  startDate: string;   // ISO-8601
-  endDate: string;     // ISO-8601
-  venue: Venue;
-  description: string;
-  minPrice: number;
-  maxPrice: number;
-}
+	slug: string;
+	name: string;
+	homeTeam: string;
+	awayTeam: string;
+	sport: string;
+	league: string;
+	startDate: string; // ISO-8601
+	endDate: string; // ISO-8601
+	venue: Venue;
+	description: string;
+	minPrice: number;
+	maxPrice: number;
+};
 
 type Ticket = {
-  id: string;
-  section: string;
-  row: string;
-  quantity: number;
-  price: number;
-  listingType: 'standard' | 'deal' | 'obstructed';
-}
+	id: string;
+	section: string;
+	row: string;
+	quantity: number;
+	price: number;
+	listingType: 'standard' | 'deal' | 'obstructed';
+};
 ```
 
 ## Code Quality

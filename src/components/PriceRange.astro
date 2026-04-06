@@ -1,0 +1,10 @@
+---
+type Props = {
+	minPrice: number;
+	maxPrice: number;
+};
+
+const { minPrice } = Astro.props;
+---
+
+<p>Tickets from <strong>${minPrice}</strong></p>

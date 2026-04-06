@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+type Props = {
+	title: string;
+	description: string;
+	canonical: string;
+	ogTitle: string;
+	ogDescription: string;
+};
+
+const { title, description, canonical, ogTitle, ogDescription } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:title" content={ogTitle} />
+		<meta property="og:description" content={ogDescription} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<slot name="head" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		font-family: system-ui, sans-serif;
+		line-height: 1.5;
+		color: #111;
+		background: #fff;
+	}
+</style>

@@ -1,0 +1,78 @@
+---
+import type { Ticket } from '../types/event';
+import PriceRange from './PriceRange.astro';
+
+type Props = {
+	slug: string;
+	minPrice: number;
+	inventory: Ticket[];
+};
+
+const { slug, minPrice, inventory } = Astro.props;
+const maxPrice = Math.max(...inventory.map((t) => t.price));
+---
+
+<section aria-label="Tickets">
+	<h2>Available Tickets</h2>
+	<PriceRange minPrice={minPrice} maxPrice={maxPrice} />
+	<div id="ticket-grid">
+		<table>
+			<thead>
+				<tr>
+					<th scope="col">Section</th>
+					<th scope="col">Row</th>
+					<th scope="col">Qty</th>
+					<th scope="col">Price</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					inventory.map((ticket) => (
+						<tr>
+							<td>{ticket.section}</td>
+							<td>{ticket.row}</td>
+							<td>{ticket.quantity}</td>
+							<td>${ticket.price}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+	<noscript>
+		<p>
+			Ticket prices shown above are updated regularly. Enable JavaScript for real-time
+			availability.
+		</p>
+	</noscript>
+</section>
+
+<script define:vars={{ slug }}>
+	function buildTable(tickets) {
+		const rows = tickets
+			.map(
+				(t) =>
+					`<tr><td>${t.section}</td><td>${t.row}</td><td>${t.quantity}</td><td>$${t.price}</td></tr>`
+			)
+			.join('');
+		return `<table><thead><tr>
+      <th scope="col">Section</th>
+      <th scope="col">Row</th>
+      <th scope="col">Qty</th>
+      <th scope="col">Price</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+	}
+
+	document.addEventListener('DOMContentLoaded', () => {
+		fetch(`/api/inventory/${slug}`)
+			.then((res) => res.json())
+			.then((tickets) => {
+				if (!Array.isArray(tickets)) return;
+				const grid = document.getElementById('ticket-grid');
+				if (grid) grid.innerHTML = buildTable(tickets);
+			})
+			.catch(() => {
+				// leave static table in place on error
+			});
+	});
+</script>

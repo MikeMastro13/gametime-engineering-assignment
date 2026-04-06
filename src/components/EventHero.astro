@@ -1,0 +1,33 @@
+---
+import type { Event } from '../types/event';
+
+type Props = {
+	event: Event;
+};
+
+const { event } = Astro.props;
+
+const dateObj = new Date(event.startDate);
+const humanDate = dateObj.toLocaleDateString('en-US', {
+	weekday: 'long',
+	month: 'long',
+	day: 'numeric',
+	year: 'numeric',
+	timeZone: 'America/Los_Angeles',
+});
+const humanTime = dateObj.toLocaleTimeString('en-US', {
+	hour: 'numeric',
+	minute: '2-digit',
+	timeZoneName: 'short',
+	timeZone: 'America/Los_Angeles',
+});
+---
+
+<article>
+	<h1>{event.awayTeam} vs. {event.homeTeam} Tickets</h1>
+	<time datetime={event.startDate}>{humanDate} · {humanTime}</time>
+	<address>
+		<span>{event.venue.name}</span>
+		<span>{event.venue.city}, {event.venue.state}</span>
+	</address>
+</article>

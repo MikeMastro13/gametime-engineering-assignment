@@ -1,0 +1,55 @@
+---
+import type { Event, Ticket } from '../types/event';
+
+type Props = {
+	event: Event;
+	inventory: Ticket[];
+};
+
+const { event, inventory } = Astro.props;
+
+const prices = inventory.map((t) => t.price);
+const lowPrice = String(Math.min(...prices));
+const highPrice = String(Math.max(...prices));
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'Event',
+	name: event.name,
+	description: event.description,
+	startDate: event.startDate,
+	endDate: event.endDate,
+	eventStatus: 'https://schema.org/EventScheduled',
+	eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+	location: {
+		'@type': 'Place',
+		name: event.venue.name,
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: event.venue.address,
+			addressLocality: event.venue.city,
+			addressRegion: event.venue.state,
+			postalCode: event.venue.zip,
+			addressCountry: 'US',
+		},
+	},
+	organizer: {
+		'@type': 'Organization',
+		name: event.league,
+		url: 'https://www.nba.com',
+	},
+	offers: {
+		'@type': 'AggregateOffer',
+		lowPrice,
+		highPrice,
+		priceCurrency: 'USD',
+		availability: 'https://schema.org/InStock',
+		url: `https://gametime.co/events/${event.slug}`,
+		validFrom: '2024-10-01T00:00:00-07:00',
+	},
+};
+---
+
+<Fragment slot="head">
+	<script type="application/ld+json" set:html={JSON.stringify(structuredData, null, 2)} />
+</Fragment>

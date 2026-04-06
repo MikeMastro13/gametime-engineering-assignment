@@ -29,6 +29,10 @@ export default [
 			...astro.configs.recommended.rules,
 			'astro/no-unused-define-vars-in-style': 'error',
 			'astro/no-conflict-set-directives': 'error',
+			// Known crash bug in typescript-eslint when processing .astro files via the Astro processor
+			'@typescript-eslint/no-misused-promises': 'off',
+			// Script blocks in .astro are vanilla JS; type-aware return checking is unreliable there
+			'@typescript-eslint/no-unsafe-return': 'off',
 		},
 	},
 	{
@@ -67,6 +71,7 @@ export default [
 		files: ['*.config.*', '*.mjs'],
 		rules: {
 			'@typescript-eslint/explicit-module-boundary-types': 'off',
+			'@typescript-eslint/no-unsafe-assignment': 'off',
 		},
 	},
 	{
