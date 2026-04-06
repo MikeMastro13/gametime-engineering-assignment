@@ -1,17 +1,37 @@
 {
-  "name": "gametime-test",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
-  },
-  "dependencies": {
-    "astro": "^6.1.4"
-  }
+	"name": "gametime-test",
+	"type": "module",
+	"version": "0.0.1",
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"astro": "astro",
+		"lint": "eslint . --max-warnings 0",
+		"lint:fix": "eslint . --max-warnings 0 --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"typecheck": "tsc --noEmit",
+		"validate": "pnpm typecheck && pnpm lint && pnpm format:check"
+	},
+	"dependencies": {
+		"@tailwindcss/vite": "^4.2.2",
+		"astro": "^6.1.4",
+		"tailwindcss": "^4.2.2"
+	},
+	"devDependencies": {
+		"@astrojs/node": "^10.0.4",
+		"@eslint/js": "^10.0.1",
+		"@typescript-eslint/parser": "^8.58.0",
+		"astro-eslint-parser": "^1.4.0",
+		"eslint": "^10.2.0",
+		"eslint-plugin-astro": "^1.6.0",
+		"prettier": "^3.8.1",
+		"prettier-plugin-astro": "^0.14.1",
+		"typescript": "^6.0.2",
+		"typescript-eslint": "^8.58.0"
+	}
 }
