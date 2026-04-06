@@ -1,16 +1,11 @@
 ---
-import type { Event, Ticket } from '../types/event';
+import type { Event } from '../types/event';
 
 type Props = {
 	event: Event;
-	inventory: Ticket[];
 };
 
-const { event, inventory } = Astro.props;
-
-const prices = inventory.map((t) => t.price);
-const lowPrice = String(Math.min(...prices));
-const highPrice = String(Math.max(...prices));
+const { event } = Astro.props;
 
 const structuredData = {
 	'@context': 'https://schema.org',
@@ -40,8 +35,6 @@ const structuredData = {
 	},
 	offers: {
 		'@type': 'AggregateOffer',
-		lowPrice,
-		highPrice,
 		priceCurrency: 'USD',
 		availability: 'https://schema.org/InStock',
 		url: `https://gametime.co/events/${event.slug}`,
