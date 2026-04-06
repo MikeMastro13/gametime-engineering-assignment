@@ -1,1 +1,424 @@
 @import 'tailwindcss';
+
+/* ─── Reset ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family:
+		system-ui,
+		-apple-system,
+		sans-serif;
+	background: #0d0d0d;
+	color: #f0f0f0;
+	min-height: 100vh;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.site-header {
+	background: #111;
+	border-bottom: 1px solid #2a2a2a;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.header-inner {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+	height: 52px;
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+}
+
+.logo {
+	text-decoration: none;
+	flex-shrink: 0;
+}
+
+nav ul {
+	display: flex;
+	list-style: none;
+	gap: 0.25rem;
+}
+
+nav a {
+	color: #999;
+	text-decoration: none;
+	font-size: 0.85rem;
+	font-weight: 500;
+	padding: 0.35rem 0.65rem;
+	border-radius: 4px;
+	transition:
+		color 0.15s,
+		background 0.15s;
+}
+
+nav a:hover {
+	color: #fff;
+	background: #1e1e1e;
+}
+
+.login-btn {
+	margin-left: auto;
+	color: #eee;
+	text-decoration: none;
+	font-size: 0.85rem;
+	font-weight: 600;
+	border: 1px solid #444;
+	padding: 0.35rem 1rem;
+	border-radius: 6px;
+	transition:
+		border-color 0.15s,
+		color 0.15s;
+	white-space: nowrap;
+}
+
+.login-btn:hover {
+	border-color: #777;
+	color: #fff;
+}
+
+/* ─── Event page layout ──────────────────────────────────── */
+.event-page {
+	display: flex;
+	height: calc(100vh - 52px);
+	overflow: hidden;
+}
+
+.left-panel {
+	width: 360px;
+	flex-shrink: 0;
+	background: #111;
+	border-right: 1px solid #2a2a2a;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.right-panel {
+	flex: 1;
+	background: #0d0d0d;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+/* ─── Event hero ─────────────────────────────────────────── */
+.event-hero {
+	padding: 1.35rem 1.25rem 1.1rem;
+	border-bottom: 1px solid #2a2a2a;
+	background: linear-gradient(160deg, #182818 0%, #111 55%);
+	flex-shrink: 0;
+}
+
+.league-badge {
+	display: inline-flex;
+	align-items: center;
+	font-size: 0.65rem;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: #00d46a;
+	background: #00d46a18;
+	border: 1px solid #00d46a35;
+	padding: 0.2rem 0.55rem;
+	border-radius: 3px;
+	margin-bottom: 0.75rem;
+}
+
+.event-hero h1 {
+	font-size: 1.2rem;
+	font-weight: 800;
+	color: #fff;
+	line-height: 1.2;
+	margin-bottom: 0.75rem;
+	letter-spacing: -0.025em;
+}
+
+.event-hero time {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.8rem;
+	color: #bbb;
+	margin-bottom: 0.3rem;
+}
+
+.event-hero address {
+	font-style: normal;
+	font-size: 0.8rem;
+	color: #888;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+}
+
+.event-hero .separator {
+	color: #444;
+}
+
+/* ─── Ticket section ─────────────────────────────────────── */
+.tickets-panel {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	overflow: hidden;
+	min-height: 0;
+}
+
+.tickets-header {
+	padding: 0.9rem 1.25rem 0.75rem;
+	border-bottom: 1px solid #2a2a2a;
+	background: #111;
+	flex-shrink: 0;
+}
+
+.tickets-header h2 {
+	font-size: 0.7rem;
+	font-weight: 700;
+	color: #666;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	margin-bottom: 0.25rem;
+}
+
+.price-range {
+	font-size: 0.8rem;
+	color: #666;
+}
+
+.price-range strong {
+	color: #00d46a;
+	font-weight: 700;
+}
+
+.price-range .range-max {
+	color: #555;
+}
+
+#ticket-grid {
+	overflow-y: auto;
+	flex: 1;
+	scrollbar-width: thin;
+	scrollbar-color: #333 transparent;
+}
+
+/* ─── Ticket cards ───────────────────────────────────────── */
+.ticket-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.ticket-card {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	padding: 0.8rem 1.25rem;
+	border-bottom: 1px solid #1e1e1e;
+	cursor: pointer;
+	transition: background 0.1s;
+	background: #151515;
+}
+
+.ticket-card:hover {
+	background: #1d1d1d;
+}
+.ticket-card:last-child {
+	border-bottom: none;
+}
+
+.ticket-thumb {
+	width: 62px;
+	height: 46px;
+	border-radius: 6px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	background: #1c2e1c;
+	border: 1px solid #2d472d;
+	overflow: hidden;
+}
+
+.ticket-card.obstructed .ticket-thumb {
+	background: #1e1e2e;
+	border-color: #2d2d47;
+}
+
+.thumb-zone {
+	font-size: 0.6rem;
+	font-weight: 800;
+	color: #3d7a3d;
+	letter-spacing: 0.03em;
+	text-align: center;
+	line-height: 1;
+}
+
+.ticket-card.obstructed .thumb-zone {
+	color: #3d3d7a;
+}
+
+.ticket-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.ticket-section-row {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-bottom: 0.25rem;
+}
+
+.ticket-section {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #eee;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.badge-deal {
+	font-size: 0.6rem;
+	font-weight: 800;
+	background: #00d46a22;
+	color: #00d46a;
+	border: 1px solid #00d46a45;
+	padding: 0.12rem 0.4rem;
+	border-radius: 3px;
+	letter-spacing: 0.06em;
+	flex-shrink: 0;
+	text-transform: uppercase;
+}
+
+.badge-obstructed {
+	font-size: 0.58rem;
+	font-weight: 700;
+	background: #ff770018;
+	color: #ff8833;
+	border: 1px solid #ff773333;
+	padding: 0.12rem 0.4rem;
+	border-radius: 3px;
+	letter-spacing: 0.04em;
+	flex-shrink: 0;
+	text-transform: uppercase;
+}
+
+.ticket-meta {
+	font-size: 0.76rem;
+	color: #666;
+}
+
+.ticket-price {
+	flex-shrink: 0;
+	text-align: right;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+
+.price-amount {
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: #fff;
+	line-height: 1.1;
+}
+
+.ticket-price.is-deal .price-amount {
+	color: #00d46a;
+}
+
+.per-ticket {
+	font-size: 0.65rem;
+	color: #555;
+	line-height: 1.2;
+}
+
+.noscript-notice {
+	font-size: 0.78rem;
+	color: #555;
+	padding: 0.75rem 1.25rem;
+}
+
+/* ─── Venue map panel ────────────────────────────────────── */
+.venue-map {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.court-container {
+	width: min(68%, 500px);
+}
+.court-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.venue-info-overlay {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.2rem;
+}
+
+.venue-name {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #777;
+}
+.venue-city {
+	font-size: 0.75rem;
+	color: #555;
+}
+
+/* ─── Utility ────────────────────────────────────────────── */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+	.event-page {
+		flex-direction: column;
+		height: auto;
+		overflow: auto;
+	}
+	.left-panel {
+		width: 100%;
+		height: auto;
+		max-height: none;
+	}
+	.right-panel {
+		height: 260px;
+	}
+}

@@ -12,7 +12,7 @@ const { slug, minPrice, inventory } = Astro.props;
 const maxPrice = Math.max(...inventory.map((t) => t.price));
 ---
 
-<section aria-label="Tickets">
+<section aria-label="Tickets" class="tickets-panel">
 	<!-- SEO table: in DOM for crawlers, hidden visually -->
 	<table class="sr-only">
 		<caption>Available Tickets</caption>
@@ -55,7 +55,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 								height="30"
 								xmlns="http://www.w3.org/2000/svg"
 							>
-								<rect width="40" height="30" rx="3" fill="#1a2e1a" />
+								<rect width="40" height="30" rx="3" fill="#1c2e1c" />
 								<rect
 									x="2"
 									y="2"
@@ -149,7 +149,7 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 							? '<span class="badge-obstructed">RESTRICTED VIEW</span>'
 							: '';
 				const isDeal = t.listingType === 'deal' ? 'is-deal' : '';
-				const court = `<svg viewBox="0 0 40 30" width="40" height="30"><rect width="40" height="30" rx="3" fill="#1a2e1a"/><rect x="2" y="2" width="36" height="26" rx="2" fill="none" stroke="#2d4a2d" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="28" stroke="#2d4a2d" stroke-width=".8"/><circle cx="20" cy="15" r="5" fill="none" stroke="#2d4a2d" stroke-width=".8"/><rect x="2" y="9" width="8" height="12" fill="none" stroke="#2d4a2d" stroke-width=".8"/><rect x="30" y="9" width="8" height="12" fill="none" stroke="#2d4a2d" stroke-width=".8"/></svg>`;
+				const court = `<svg viewBox="0 0 40 30" width="40" height="30"><rect width="40" height="30" rx="3" fill="#1c2e1c"/><rect x="2" y="2" width="36" height="26" rx="2" fill="none" stroke="#2d4a2d" stroke-width="1"/><line x1="20" y1="2" x2="20" y2="28" stroke="#2d4a2d" stroke-width=".8"/><circle cx="20" cy="15" r="5" fill="none" stroke="#2d4a2d" stroke-width=".8"/><rect x="2" y="9" width="8" height="12" fill="none" stroke="#2d4a2d" stroke-width=".8"/><rect x="30" y="9" width="8" height="12" fill="none" stroke="#2d4a2d" stroke-width=".8"/></svg>`;
 				return `<li class="ticket-card ${t.listingType}">
           <div class="ticket-thumb" aria-hidden="true">${court}<span class="thumb-zone">${t.section}</span></div>
           <div class="ticket-info">
@@ -175,177 +175,3 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 			});
 	});
 </script>
-
-<style>
-	section {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		overflow: hidden;
-	}
-
-	.tickets-header {
-		padding: 0.9rem 1.25rem 0.7rem;
-		border-bottom: 1px solid #2a2a2a;
-		background: #111;
-	}
-
-	h2 {
-		font-size: 0.72rem;
-		font-weight: 700;
-		color: #777;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
-		margin-bottom: 0.3rem;
-	}
-
-	#ticket-grid {
-		overflow-y: auto;
-		flex: 1;
-		scrollbar-width: thin;
-		scrollbar-color: #333 transparent;
-	}
-
-	/* All ticket card styles use :global so they apply to JS-replaced content too */
-	:global(.ticket-list) {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	:global(.ticket-card) {
-		display: flex;
-		align-items: center;
-		gap: 0.85rem;
-		padding: 0.75rem 1.25rem;
-		border-bottom: 1px solid #222;
-		cursor: pointer;
-		transition: background 0.12s;
-		background: #111;
-	}
-
-	:global(.ticket-card:hover) {
-		background: #1a1a1a;
-	}
-
-	:global(.ticket-card:last-child) {
-		border-bottom: none;
-	}
-
-	:global(.ticket-thumb) {
-		width: 60px;
-		height: 44px;
-		border-radius: 5px;
-		flex-shrink: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 3px;
-		background: #1a2a1a;
-		border: 1px solid #2a3a2a;
-		overflow: hidden;
-		position: relative;
-	}
-
-	:global(.ticket-card.obstructed .ticket-thumb) {
-		background: #1e1e2a;
-		border-color: #2a2a3a;
-	}
-
-	:global(.thumb-zone) {
-		font-size: 0.58rem;
-		font-weight: 800;
-		color: #4a7a4a;
-		letter-spacing: 0.04em;
-		text-align: center;
-		line-height: 1;
-	}
-
-	:global(.ticket-card.obstructed .thumb-zone) {
-		color: #4a4a7a;
-	}
-
-	:global(.ticket-info) {
-		flex: 1;
-		min-width: 0;
-	}
-
-	:global(.ticket-section-row) {
-		display: flex;
-		align-items: center;
-		gap: 0.45rem;
-		margin-bottom: 0.2rem;
-	}
-
-	:global(.ticket-section) {
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: #eee;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	:global(.badge-deal) {
-		font-size: 0.6rem;
-		font-weight: 800;
-		background: #00d46a20;
-		color: #00d46a;
-		border: 1px solid #00d46a40;
-		padding: 0.12rem 0.4rem;
-		border-radius: 3px;
-		letter-spacing: 0.06em;
-		flex-shrink: 0;
-		text-transform: uppercase;
-	}
-
-	:global(.badge-obstructed) {
-		font-size: 0.6rem;
-		font-weight: 700;
-		background: #ff770015;
-		color: #ff7700;
-		border: 1px solid #ff770030;
-		padding: 0.12rem 0.4rem;
-		border-radius: 3px;
-		letter-spacing: 0.04em;
-		flex-shrink: 0;
-		text-transform: uppercase;
-	}
-
-	:global(.ticket-meta) {
-		font-size: 0.76rem;
-		color: #666;
-	}
-
-	:global(.ticket-price) {
-		flex-shrink: 0;
-		text-align: right;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-	}
-
-	:global(.price-amount) {
-		font-size: 1.05rem;
-		font-weight: 700;
-		color: #fff;
-		line-height: 1.1;
-	}
-
-	:global(.ticket-price.is-deal .price-amount) {
-		color: #00d46a;
-	}
-
-	:global(.per-ticket) {
-		font-size: 0.65rem;
-		color: #555;
-		line-height: 1;
-	}
-
-	.noscript-notice {
-		font-size: 0.78rem;
-		color: #555;
-		padding: 0.75rem 1.25rem;
-	}
-</style>
