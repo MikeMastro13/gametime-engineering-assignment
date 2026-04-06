@@ -26,11 +26,11 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 <header
 	class="px-5 pt-[1.35rem] pb-[1.1rem] border-b border-border bg-[linear-gradient(160deg,#182818_0%,#111_55%)] shrink-0"
 >
-	<div
+	<p
 		class="inline-flex items-center text-[0.65rem] font-bold tracking-[0.09em] uppercase text-brand bg-[#00d46a18] border border-[#00d46a35] px-[0.55rem] py-[0.2rem] rounded-[3px] mb-3"
 	>
 		{event.league} · {event.sport}
-	</div>
+	</p>
 	<h1 class="text-[1.2rem] font-extrabold text-white leading-tight mb-3 tracking-tight">
 		{event.awayTeam} vs. {event.homeTeam} Tickets
 	</h1>
@@ -54,7 +54,7 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 			<circle cx="6" cy="6" r="1.5" stroke="#888" stroke-width="1.5"></circle>
 		</svg>
 		<span>{event.venue.name}</span>
-		<span class="text-[#444]" aria-hidden="true">·</span>
+		<span aria-hidden="true">·</span>
 		<span>{event.venue.city}, {event.venue.state}</span>
 	</address>
 </header>
