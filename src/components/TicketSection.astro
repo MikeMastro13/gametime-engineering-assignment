@@ -13,7 +13,6 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 ---
 
 <section aria-label="Tickets" class="tickets-panel">
-	<!-- SEO table: in DOM for crawlers, hidden visually -->
 	<table class="sr-only">
 		<caption>Available Tickets</caption>
 		<thead>
@@ -170,8 +169,6 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 				const grid = document.getElementById('ticket-grid');
 				if (grid) grid.innerHTML = buildCards(tickets);
 			})
-			.catch(() => {
-				// leave static cards in place on error
-			});
+			.catch(() => {});
 	});
 </script>
