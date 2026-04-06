@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/ralph-loop.local.md

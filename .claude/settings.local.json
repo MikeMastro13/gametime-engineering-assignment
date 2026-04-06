@@ -1,7 +1,0 @@
-{
-	"permissions": {
-		"allow": ["Bash(pnpm add:*)", "mcp__astro-docs__search_astro_docs", "Bash(git add:*)"]
-	},
-	"enableAllProjectMcpServers": true,
-	"enabledMcpjsonServers": ["astro-docs"]
-}
