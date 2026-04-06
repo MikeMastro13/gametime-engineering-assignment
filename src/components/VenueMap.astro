@@ -8,7 +8,7 @@ type Props = {
 const { event } = Astro.props;
 ---
 
-<div class="w-full h-full flex flex-col items-center justify-center gap-4">
+<figure class="w-full h-full flex flex-col items-center justify-center gap-4">
 	<div class="w-[min(68%,500px)]">
 		<svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
 			<ellipse
@@ -123,8 +123,8 @@ const { event } = Astro.props;
 			>
 		</svg>
 	</div>
-	<div class="flex flex-col items-center gap-[0.2rem]">
+	<figcaption class="flex flex-col items-center gap-[0.2rem]">
 		<span class="text-[0.9rem] font-semibold text-[#777]">{event.venue.name}</span>
 		<span class="text-[0.75rem] text-[#555]">{event.venue.city}, {event.venue.state}</span>
-	</div>
-</div>
+	</figcaption>
+</figure>
