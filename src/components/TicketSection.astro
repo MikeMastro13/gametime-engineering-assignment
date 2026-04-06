@@ -37,12 +37,12 @@ const maxPrice = Math.max(...inventory.map((t) => t.price));
 		</tbody>
 	</table>
 
-	<div class="px-5 py-[0.9rem] border-b border-border bg-panel shrink-0">
+	<header class="px-5 py-[0.9rem] border-b border-border bg-panel shrink-0">
 		<h2 class="text-[0.7rem] font-bold text-[#666] uppercase tracking-[0.1em] mb-1">
 			Available Tickets
 		</h2>
 		<PriceRange minPrice={minPrice} maxPrice={maxPrice} />
-	</div>
+	</header>
 
 	<div
 		id="ticket-grid"
