@@ -23,7 +23,7 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 });
 ---
 
-<div
+<header
 	class="px-5 pt-[1.35rem] pb-[1.1rem] border-b border-border bg-[linear-gradient(160deg,#182818_0%,#111_55%)] shrink-0"
 >
 	<div
@@ -54,7 +54,7 @@ const humanTime = dateObj.toLocaleTimeString('en-US', {
 			<circle cx="6" cy="6" r="1.5" stroke="#888" stroke-width="1.5"></circle>
 		</svg>
 		<span>{event.venue.name}</span>
-		<span class="text-[#444]">·</span>
+		<span class="text-[#444]" aria-hidden="true">·</span>
 		<span>{event.venue.city}, {event.venue.state}</span>
 	</address>
-</div>
+</header>
